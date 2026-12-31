@@ -31,6 +31,7 @@ import argparse, glob, hashlib, json, math, os, random, re, subprocess, sys, tim
 import chess
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths
 from build_rows import make_row
 from knockout import brackets
 
@@ -164,10 +165,7 @@ def main():
     a = ap.parse_args()
 
     env = dict(os.environ)
-    home = os.path.expanduser("~")
-    env["PYTHONPATH"] = ":".join([
-        "pipeline/pylibs", home + "/.local/share/systemone/studio/app",
-        home + "/.cache/systemone/models/supersonic-labs--julia-1/snapshots/1.0.0"])
+    env["PYTHONPATH"] = paths.pythonpath()
     env["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 
     specs = {

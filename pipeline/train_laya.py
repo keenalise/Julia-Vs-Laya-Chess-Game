@@ -18,18 +18,18 @@ candidates instead of knockout brackets, and is not comparable).
 import argparse, json, os, random, sys, time
 import torch
 
-STUDIO = os.path.expanduser("~/.local/share/systemone/studio/app")
-JULIA = os.path.expanduser(
-    "~/.cache/systemone/models/supersonic-labs--julia-1/snapshots/1.0.0")
-sys.path[:0] = [STUDIO, JULIA, os.path.dirname(os.path.abspath(__file__))]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths
+
+JULIA = paths.julia()
+sys.path[:0] = [paths.studio(), JULIA]
 
 from layastudio import torch_engine as TE
 from layastudio.engine import HYPERPARAMETERS
 from julia.data import sequence
 from transformers import AutoTokenizer
 
-LAYA = os.path.expanduser(
-    "~/.cache/systemone/models/convai-innovations--laya/snapshots/2026.09.25")
+LAYA = None          # the checkpoint to start from; set in main()
 
 
 DATA_DIR = "data"
@@ -130,8 +130,8 @@ def main():
     a = ap.parse_args()
     global DATA_DIR, LAYA
     DATA_DIR = a.data_dir
+    LAYA = a.base or paths.laya()
     if a.base:
-        LAYA = a.base
         print(f"continuing from {LAYA}")
 
     hp = {**HYPERPARAMETERS, "method": "lora", "objective": a.objective,

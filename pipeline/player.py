@@ -18,8 +18,9 @@ import json, math, os, sys, time
 import chess, torch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-JULIA_PKG = os.path.expanduser(
-    "~/.cache/systemone/models/supersonic-labs--julia-1/snapshots/1.0.0")
+import paths
+
+JULIA_PKG = paths.julia()
 if JULIA_PKG not in sys.path:
     sys.path.insert(0, JULIA_PKG)
 

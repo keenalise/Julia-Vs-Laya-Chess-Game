@@ -5,14 +5,10 @@ Reproduces the baseline numbers in §1.2 of `../../CHESS_FINE_TUNING_RESEARCH.md
 ## Run
 
 ```bash
-V=~/.local/share/systemone/studio/app/.venv
-JPKG=~/.cache/systemone/models/supersonic-labs--julia-1/snapshots/1.0.0
-pip install --target ./pylibs "chess>=1.11"      # isolated; does not touch your venvs
-
 # needs a decompressed PGN sample in the working directory:
 #   zstd -dc ~/Downloads/lichess_db_standard_rated_2026-11.pgn.zst | head -c 2000000000 > sample2gb.pgn
 
-PYTHONPATH=./pylibs:$JPKG $V/bin/python baseline_probe.py 60
+source env.sh && $PY baseline_probe.py 60
 ```
 
 ## Files

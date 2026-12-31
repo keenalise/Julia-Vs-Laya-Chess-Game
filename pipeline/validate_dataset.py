@@ -10,8 +10,10 @@ Plus structural checks on option count, token budget and label sanity.
 import json, math, os, sys
 from collections import Counter, defaultdict
 
-sys.path.insert(0, os.path.expanduser(
-    "~/.cache/systemone/models/supersonic-labs--julia-1/snapshots/1.0.0"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths
+
+sys.path.insert(0, paths.julia())
 from julia.data import validate_row          # the real contract
 import chess
 

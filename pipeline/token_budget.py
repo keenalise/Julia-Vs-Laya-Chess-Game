@@ -11,15 +11,17 @@ Uses julia.data.sequence() -- the same encoder the Collator uses at train time.
 import argparse, json, os, sys
 from collections import Counter
 
-sys.path.insert(0, os.path.expanduser(
-    "~/.cache/systemone/models/supersonic-labs--julia-1/snapshots/1.0.0"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths
+
+sys.path.insert(0, paths.julia())
 from julia.data import sequence
 from transformers import AutoTokenizer
 
 MODELS = {
     # name:        (tokenizer dir,                      max_len, head_len)
-    "LAYA":  (os.path.expanduser("~/.cache/systemone/models/convai-innovations--laya/snapshots/2026.09.25/tokenizer"), 512, 192),
-    "JULIA": (os.path.expanduser("~/.cache/systemone/models/supersonic-labs--julia-1/snapshots/1.0.0/tokenizer"),      1024, 512),
+    "LAYA":  (paths.laya() + "/tokenizer", 512, 192),
+    "JULIA": (paths.julia() + "/tokenizer", 1024, 512),
 }
 
 

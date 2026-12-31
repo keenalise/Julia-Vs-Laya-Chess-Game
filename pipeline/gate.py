@@ -17,7 +17,8 @@ from types import SimpleNamespace
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chess.engine
-from match import SF, play_game
+import paths
+from match import play_game
 from player import Player
 
 META = {"laya": "data/dataset_meta.json", "julia": "data/julia/dataset_meta.json"}
@@ -55,7 +56,7 @@ def main():
     score, wins, cpl = {"new": 0.0, "old": 0.0}, {"new": 0, "old": 0}, {"new": [], "old": []}
     per_opening = [{"new": [], "old": []} for _ in range(games // 2)]
     t0 = time.time()
-    with chess.engine.SimpleEngine.popen_uci(SF) as engine:
+    with chess.engine.SimpleEngine.popen_uci(paths.stockfish()) as engine:
         for i in range(games):
             w, b = (new, old) if i % 2 == 0 else (old, new)
             g = play_game(w, b, engine, args, i // 2, fens[i // 2])
@@ -83,14 +84,14 @@ def main():
     use_new, low, high = verdict(score, diffs)
     print(f"loss difference per opening (new - old): between {low:+.0f} and {high:+.0f} cp "
           "(95% range; below zero favours new)")
-    if use_new:
+    if games < 100:
+        print("VERDICT: none, too few games. Use --games 100.")
+    elif use_new:
         print("VERDICT: use the new checkpoint (it clearly loses less per move).")
     elif low > 0:
         print("VERDICT: keep the old checkpoint (the new one is clearly worse).")
     else:
         print("VERDICT: keep the old checkpoint (no clear improvement).")
-    if games < 100:
-        print("Under 100 games this is mostly noise.")
 
 
 if __name__ == "__main__":
