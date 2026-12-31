@@ -19,10 +19,8 @@ import argparse, datetime, json, os, sys, time
 import chess, chess.pgn
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths
 from player import Player, add_play_args, final_result, finished, make_book, play_kwargs
-
-SF = os.path.expanduser(
-    "~/tools/stockfish/stockfish/stockfish-linux-x86-64-universal")
 
 
 def choose_move(player, board, history_san, log, salt=""):
@@ -169,7 +167,7 @@ def main():
     engine = None
     if not a.no_eval:
         import chess.engine
-        engine = chess.engine.SimpleEngine.popen_uci(SF)
+        engine = chess.engine.SimpleEngine.popen_uci(paths.stockfish())
         engine.configure({"Threads": 1, "Hash": 128})
         print(f"Stockfish attached as OBSERVER only (depth {a.eval_depth})")
 

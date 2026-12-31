@@ -92,7 +92,6 @@ games, both checkmates: it shows cleaner play, not which model is better.
 - Without the look-ahead both models are weak, and most games end by threefold repetition.
 - Laya cannot see earlier moves, so on its own it cannot know that it is repeating.
 - The mistake book remembers exact positions only. It does not generalise; training is for that.
-- Paths are written for the original machine and must be edited (see Setup).
 - The fine-tuned weights are not in this repository. You have to train them yourself.
 
 ## Setup
@@ -115,16 +114,29 @@ Install the two extra libraries into the project folder, from its root:
 python3 -m pip install --target pipeline/pylibs chess==2.1.0 zstandard==0.26.0
 ```
 
-Then change these paths to match your machine:
+Check that everything is found:
 
-| File | What to change |
+```bash
+python3 pipeline/paths.py
+```
+
+It looks in the usual places: Studio and the base models where SystemOne installs them, Stockfish
+on your `PATH` or in `~/tools/stockfish`, and the Lichess file in the project folder, the folder
+above it, or `~/Downloads`. For anything reported as missing, set its variable. For example:
+
+```bash
+export CHESS_STOCKFISH=/path/to/stockfish
+```
+
+| Variable | Points to |
 |---|---|
-| `env.sh` | `CHESS_FT_DIR`, `PY` and `PYTHONPATH` |
-| `pipeline/match.py`, `pipeline/annotate.py` | `SF`, the Stockfish program |
-| `pipeline/extract_positions.py`, `pipeline/more_positions.py` | `ZST`, the Lichess file |
-| `pipeline/train_laya.py`, `pipeline/train_julia.py` | `STUDIO`, `JULIA`, `LAYA`, if installed elsewhere |
+| `CHESS_STUDIO` | The Studio app folder (contains `layastudio/`) |
+| `CHESS_PYTHON` | A Python with PyTorch; by default the one inside Studio. Its path must not contain spaces |
+| `CHESS_JULIA`, `CHESS_LAYA` | The base model folders |
+| `CHESS_STOCKFISH` | The Stockfish program |
+| `CHESS_LICHESS` | The Lichess `.pgn.zst` file |
 
-Run this once in every new terminal:
+Then run this once in every new terminal, from the project folder:
 
 ```bash
 source env.sh
@@ -203,6 +215,7 @@ move is clearly lower (95% range) and its score is not worse.
 
 | Path | Purpose |
 |---|---|
+| `pipeline/paths.py`, `env.sh` | Find Studio, the base models, Stockfish and the Lichess file |
 | `pipeline/extract_positions.py`, `more_positions.py` | Take positions from the Lichess file |
 | `pipeline/annotate.py` | Score every legal move with Stockfish |
 | `pipeline/build_rows.py`, `knockout.py` | Turn scores into training questions; split moves into groups |

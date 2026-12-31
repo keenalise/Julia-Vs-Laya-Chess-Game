@@ -9,11 +9,9 @@ import argparse, io, json, os, random, sys, time
 import chess.pgn, zstandard
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths
 from extract_positions import (HISTORY_PLIES, MAX_PLIES, MIN_BASE_SECS, MIN_ELO, MIN_LEGAL,
                                MIN_PLIES, PLY_HI, PLY_LO, base_seconds, split_for)
-
-ZST = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                   "../../lichess_db_standard_rated_2026-11.pgn.zst")
 
 
 def games(stream):
@@ -45,7 +43,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--positions", type=int, default=40000)
     ap.add_argument("--per-game", type=int, default=6)
-    ap.add_argument("--zst", default=ZST)
+    ap.add_argument("--zst", help="Lichess file (default: found by paths.py)")
     ap.add_argument("--splits", default="data/splits.json")
     ap.add_argument("--out", required=True)
     ap.add_argument("--seed", type=int, default=31)
@@ -54,7 +52,7 @@ def main():
     rng = random.Random(a.seed)
     used = set(json.load(open(a.splits))["games"])
     rows, fens, scanned, t0 = [], set(), 0, time.time()
-    with open(a.zst, "rb") as fh:
+    with open(a.zst or paths.lichess(), "rb") as fh:
         stream = io.TextIOWrapper(zstandard.ZstdDecompressor().stream_reader(fh),
                                   encoding="utf-8", errors="ignore")
         for head, text in games(stream):

@@ -17,9 +17,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import chess, chess.svg
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths
 from player import Player, add_play_args, final_result, finished, make_book, play_kwargs
-
-SF = os.path.expanduser("~/tools/stockfish/stockfish/stockfish-linux-x86-64-universal")
 
 HISTORY_FILE = "matches/gui_history.json"
 
@@ -83,7 +82,7 @@ def run_match(a):
         engine = None
         if not a.no_eval:
             import chess.engine
-            engine = chess.engine.SimpleEngine.popen_uci(SF)
+            engine = chess.engine.SimpleEngine.popen_uci(paths.stockfish())
             engine.configure({"Threads": 1, "Hash": 128})
 
         book = [None]

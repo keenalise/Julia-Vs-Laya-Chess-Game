@@ -3,7 +3,7 @@
 ## Setup (once per terminal window)
 
 ```bash
-cd /home/keen-alise/Downloads/chessgames/chess-finetuning
+# from the project folder
 source env.sh
 ```
 

@@ -29,10 +29,11 @@ by Laya's 192-token one.
 import argparse, json, os, random, sys, time
 import torch
 
-STUDIO = os.path.expanduser("~/.local/share/systemone/studio/app")
-JULIA = os.path.expanduser(
-    "~/.cache/systemone/models/supersonic-labs--julia-1/snapshots/1.0.0")
-sys.path[:0] = [STUDIO, JULIA, os.path.dirname(os.path.abspath(__file__))]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths
+
+JULIA = paths.julia()
+sys.path[:0] = [paths.studio(), JULIA]
 
 from layastudio import torch_engine as TE
 from layastudio.engine import HYPERPARAMETERS

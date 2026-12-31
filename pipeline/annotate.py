@@ -7,12 +7,14 @@ ordinary and bad moves. Annotating only Stockfish's top 10 would train the model
 on a distribution it never meets in a game. Evaluating all legal moves lets
 Stage C build groups that match the serve-time distribution exactly.
 
-Engine is pinned by absolute path and its version recorded, per §7.1.
+paths.py finds the engine; the start of the log shows which one was used.
 """
 import argparse, json, multiprocessing as mp, os, sys, time
 import chess, chess.engine
 
-SF = "/home/keen-alise/tools/stockfish/stockfish/stockfish-linux-x86-64-universal"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths
+
 _eng = None
 _depth = 12
 
@@ -20,7 +22,7 @@ _depth = 12
 def _init(depth, hash_mb):
     global _eng, _depth
     _depth = depth
-    _eng = chess.engine.SimpleEngine.popen_uci(SF)
+    _eng = chess.engine.SimpleEngine.popen_uci(paths.stockfish())
     _eng.configure({"Threads": 1, "Hash": hash_mb})   # parallelise by process, not threads
 
 
@@ -79,7 +81,7 @@ def main():
                 pass
     todo = [r for r in rows if r["fen"] not in done]
     print(f"positions: {len(rows)} total, {len(done)} already done, {len(todo)} to do")
-    print(f"engine: {SF}\ndepth={a.depth} workers={a.workers} hash={a.hash}MB", flush=True)
+    print(f"engine: {paths.stockfish()}\ndepth={a.depth} workers={a.workers} hash={a.hash}MB", flush=True)
 
     t0 = time.time()
     ok = err = 0

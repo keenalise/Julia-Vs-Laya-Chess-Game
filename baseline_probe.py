@@ -1,11 +1,13 @@
-import io, json, sys, time, random, chess, chess.pgn, chess.engine, torch
+import io, json, os, sys, time, random, chess, chess.pgn, chess.engine, torch
 from julia.model import JuliaDecisionModel
 from julia.data import Collator
 from transformers import AutoTokenizer
 
-SF="/home/keen-alise/tools/stockfish/stockfish/stockfish-linux-x86-64-universal"
-MODELS={"JULIA":"/home/keen-alise/.cache/systemone/models/supersonic-labs--julia-1/snapshots/1.0.0",
-        "LAYA":"/home/keen-alise/.cache/systemone/models/convai-innovations--laya/snapshots/2026.09.25"}
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "pipeline"))
+import paths
+
+SF=paths.stockfish()
+MODELS={"JULIA":paths.julia(), "LAYA":paths.laya()}
 N=int(sys.argv[1]) if len(sys.argv)>1 else 40
 DEPTH=12; TOPK=12
 random.seed(7)

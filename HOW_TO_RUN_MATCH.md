@@ -8,9 +8,8 @@
 ## Option 1 — watch them play in a browser (GUI)
 
 ```bash
-cd /home/keen-alise/Downloads/chessgames/chess-finetuning
-export PYTHONPATH="pipeline/pylibs:/home/keen-alise/.local/share/systemone/studio/app:/home/keen-alise/.cache/systemone/models/supersonic-labs--julia-1/snapshots/1.0.0"
-/home/keen-alise/.local/share/systemone/studio/app/.venv/bin/python pipeline/serve_match.py
+source env.sh
+$PY pipeline/serve_match.py
 ```
 
 Then open **http://127.0.0.1:8420** and press **Start match**.
@@ -25,21 +24,18 @@ follow), `--device cpu`, `--no-eval` (no Stockfish at all), `--port`.
 
 ## Option 2 — run games headless (for results)
 
-Everything below is run from `/home/keen-alise/Downloads/chessgames/chess-finetuning`.
+Everything below is run from the project folder.
 
 ### Setup (once per terminal)
 
 ```bash
-cd /home/keen-alise/Downloads/chessgames/chess-finetuning
-export V=/home/keen-alise/.local/share/systemone/studio/app/.venv
-export PYTHONPATH="pipeline/pylibs:/home/keen-alise/.local/share/systemone/studio/app:/home/keen-alise/.cache/systemone/models/supersonic-labs--julia-1/snapshots/1.0.0"
-export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+source env.sh
 ```
 
 ## Run a match
 
 ```bash
-$V/bin/python pipeline/match.py --games 10 --start-fens data/openings.jsonl
+$PY pipeline/match.py --games 10 --start-fens data/openings.jsonl
 ```
 
 Roughly 5–10 seconds per game. Output goes to `matches/laya-vs-julia-<timestamp>.pgn`
@@ -65,7 +61,7 @@ With it, games start from 50 held-out positions, each played twice with colours 
 ## A serious match (Stage 12)
 
 ```bash
-$V/bin/python pipeline/match.py --games 100 --start-fens data/openings.jsonl --eval-depth 8
+$PY pipeline/match.py --games 100 --start-fens data/openings.jsonl --eval-depth 8
 ```
 
 50 opening pairs, both colours — about 10–15 minutes. 100 games is the minimum for a
@@ -74,7 +70,7 @@ reportable result (±70–90 Elo); below that you are only reading noise.
 ## Rebuild the opening book
 
 ```bash
-$V/bin/python pipeline/make_openings.py --n 50 --max-ply 20 --max-abs-cp 80
+$PY pipeline/make_openings.py --n 50 --max-ply 20 --max-abs-cp 80
 ```
 
 Draws only from the **test split**, so start positions were never trained on. Keeps

@@ -9,7 +9,8 @@ FEN-seen set guarantees a position appears in exactly one split.
 import argparse, hashlib, io, json, os, random, re, sys, time
 import chess, chess.pgn, zstandard
 
-ZST = os.path.expanduser("~/Downloads/lichess_db_standard_rated_2026-11.pgn.zst")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths
 
 # --- §9.2 filters -----------------------------------------------------------
 MIN_ELO       = 1800     # both players
@@ -50,7 +51,7 @@ def main():
 
     rng = random.Random(a.seed)
     dctx = zstandard.ZstdDecompressor()
-    fh = open(ZST, "rb")
+    fh = open(paths.lichess(), "rb")
     stream = io.TextIOWrapper(dctx.stream_reader(fh), encoding="utf-8", errors="ignore")
 
     seen_games, seen_fens = set(), set()
