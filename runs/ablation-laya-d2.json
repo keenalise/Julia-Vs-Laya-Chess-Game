@@ -1,0 +1,27 @@
+{
+  "model": "laya",
+  "depth": 2,
+  "topk": 6,
+  "n": 300,
+  "model_alone": {
+    "top1": 0.31666666666666665,
+    "median_cpl": 37,
+    "mean_cpl": 387.8,
+    "blunder_rate": 0.20666666666666667,
+    "ms": 35.14162460962932
+  },
+  "search_alone": {
+    "top1": 0.51,
+    "median_cpl": 0,
+    "mean_cpl": 165.74333333333334,
+    "blunder_rate": 0.043333333333333335,
+    "ms": 15.047140916188559
+  },
+  "model_plus_search": {
+    "top1": 0.49333333333333335,
+    "median_cpl": 2,
+    "mean_cpl": 173.25,
+    "blunder_rate": 0.056666666666666664,
+    "ms": 43.69170586268107
+  }
+}

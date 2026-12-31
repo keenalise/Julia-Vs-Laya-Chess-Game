@@ -1,0 +1,114 @@
+{
+  "laya": {
+    "model only": {
+      "top1": 0.31666666666666665,
+      "median_cpl": 37,
+      "mean_cpl": 387.8,
+      "blunder": 0.20666666666666667
+    },
+    "search only": {
+      "top1": 0.5066666666666667,
+      "median_cpl": 0,
+      "mean_cpl": 165.81,
+      "blunder": 0.043333333333333335
+    },
+    "top-2 + search": {
+      "top1": 0.3933333333333333,
+      "median_cpl": 18,
+      "mean_cpl": 248.76333333333332,
+      "blunder": 0.13333333333333333
+    },
+    "top-4 + search": {
+      "top1": 0.4633333333333333,
+      "median_cpl": 5,
+      "mean_cpl": 190.11666666666667,
+      "blunder": 0.07666666666666666
+    },
+    "top-6 + search": {
+      "top1": 0.4866666666666667,
+      "median_cpl": 2,
+      "mean_cpl": 176.49333333333334,
+      "blunder": 0.06
+    },
+    "top-8 + search": {
+      "top1": 0.5066666666666667,
+      "median_cpl": 0,
+      "mean_cpl": 167.32,
+      "blunder": 0.043333333333333335
+    },
+    "top-10 + search": {
+      "top1": 0.5166666666666667,
+      "median_cpl": 0,
+      "mean_cpl": 166.5,
+      "blunder": 0.043333333333333335
+    },
+    "top-all + search": {
+      "top1": 0.5166666666666667,
+      "median_cpl": 0,
+      "mean_cpl": 166.5,
+      "blunder": 0.043333333333333335
+    },
+    "search + model tie-break (\u00b130cp)": {
+      "top1": 0.42,
+      "median_cpl": 15,
+      "mean_cpl": 208.36666666666667,
+      "blunder": 0.06333333333333334
+    }
+  },
+  "julia": {
+    "model only": {
+      "top1": 0.38,
+      "median_cpl": 20,
+      "mean_cpl": 230.04666666666665,
+      "blunder": 0.16666666666666666
+    },
+    "search only": {
+      "top1": 0.5133333333333333,
+      "median_cpl": 0,
+      "mean_cpl": 39.28,
+      "blunder": 0.016666666666666666
+    },
+    "top-2 + search": {
+      "top1": 0.38333333333333336,
+      "median_cpl": 17,
+      "mean_cpl": 155.05,
+      "blunder": 0.09
+    },
+    "top-4 + search": {
+      "top1": 0.42333333333333334,
+      "median_cpl": 10,
+      "mean_cpl": 133.80333333333334,
+      "blunder": 0.06333333333333334
+    },
+    "top-6 + search": {
+      "top1": 0.43,
+      "median_cpl": 8,
+      "mean_cpl": 127.20333333333333,
+      "blunder": 0.056666666666666664
+    },
+    "top-8 + search": {
+      "top1": 0.43333333333333335,
+      "median_cpl": 8,
+      "mean_cpl": 122.05666666666667,
+      "blunder": 0.04666666666666667
+    },
+    "top-10 + search": {
+      "top1": 0.45666666666666667,
+      "median_cpl": 6,
+      "mean_cpl": 79.97333333333333,
+      "blunder": 0.03666666666666667
+    },
+    "top-all + search": {
+      "top1": 0.5066666666666667,
+      "median_cpl": 0,
+      "mean_cpl": 38.53666666666667,
+      "blunder": 0.02
+    },
+    "search + model tie-break (\u00b130cp)": {
+      "top1": 0.49,
+      "median_cpl": 2,
+      "mean_cpl": 42.57333333333333,
+      "blunder": 0.023333333333333334
+    }
+  }
+}

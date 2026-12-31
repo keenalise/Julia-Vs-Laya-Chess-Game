@@ -1,0 +1,11 @@
+{
+  "g": 10,
+  "temp_cp": 100.0,
+  "cp_clamp": 1500,
+  "seed": 13,
+  "min_spread_cp": 0,
+  "question": "Choose the strongest move for the side to move.",
+  "representation": "A",
+  "history": false,
+  "label": "softmax((cp - max_cp)/temp_cp), target=argmax cp"
+}

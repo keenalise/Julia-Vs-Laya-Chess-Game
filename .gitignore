@@ -1,0 +1,50 @@
+# Model weights and checkpoints (gigabytes). Only the small result files are kept.
+runs/**
+!runs/*/
+!runs/*/result.json
+!runs/*.json
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.gguf
+
+# Generated datasets, Stockfish marks and logs. Kept: what a match needs to start.
+data/*
+!data/openings.jsonl
+!data/dataset_meta.json
+!data/julia/
+data/julia/*
+!data/julia/dataset_meta.json
+*.log
+
+# Recorded games
+matches/
+*.pgn
+*.zst
+
+# Installed libraries and compiled code
+pylibs/
+pipeline/pylibs/
+pipeline/build/
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+
+# Local backups and generated helper scripts
+backup_*/
+pipeline/_vb.py
+pipeline/_validate_dry.py
+
+# Secrets, editor and system files
+.env
+.env.*
+*.pem
+*.key
+.claude/
+.vscode/
+.idea/
+.ipynb_checkpoints/
+.DS_Store
